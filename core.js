@@ -72,11 +72,23 @@ function listRoute(id) {
   return '#/s/' + id;
 }
 
-const ckAll = () => LS.get('etc-ck', {});
+// Žymėjimai saugomi pagal punkto eilės numerį, todėl kartu saugomas sąrašo „parašas“:
+// pasikeitus sąrašo punktams (nauja versija), seni to sąrašo žymėjimai išvalomi, kad nepažymėtų ne to punkto (kaip March ir PCC giduose).
+const ckSig = id => { const L = (E.sarasai || {})[id], t = L ? (L.items || []).map(it => it.t || it.h || '').join('|') : ''; let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 + t.charCodeAt(i)) >>> 0; return h.toString(36); };
+function ckAll() {
+  const all = LS.get('etc-ck', {}), raw = LS.get('etc-ck-sig', null), sig = raw && typeof raw === 'object' ? raw : {};
+  if (!all || typeof all !== 'object' || Array.isArray(all)) return {};
+  let ch = false;
+  if (raw === null) { Object.keys(all).forEach(id => { sig[id] = ckSig(id); }); LS.set('etc-ck-sig', sig); } // pirmas paleidimas po atnaujinimo – esami žymėjimai laikomi galiojančiais
+  else Object.keys(all).forEach(id => { if (sig[id] !== ckSig(id)) { delete all[id]; ch = true; } });
+  if (ch) LS.set('etc-ck', all);
+  return all;
+}
 function ckToggle(id, i) {
-  const all = ckAll(), a = all[id] || [], p = a.indexOf(i);
+  const all = ckAll(), a = all[id] || [], p = a.indexOf(i), sig = LS.get('etc-ck-sig', {}) || {};
   if (p >= 0) a.splice(p, 1); else a.push(i);
   all[id] = a; LS.set('etc-ck', all);
+  sig[id] = ckSig(id); LS.set('etc-ck-sig', sig);
 }
 
 // Paaiškinimai ir šaltiniai – suskleisti (v52: buvę mokymosi režimo tekstai rodomi visiems)
