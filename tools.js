@@ -1103,7 +1103,7 @@ const MC = (() => {
   const RTM = RT.concat(['SC', 'kita']), UNM = UN.concat(['VV']);
   const MGRP = [['an', 'Analgetikai'], ['ab', 'Antibiotikai'], ['ot', 'Kita'], ['fl', 'Skysčiai'], ['bl', 'Kraujo produktai']];
   const known = nm => { nm = String(nm || '').trim().toLowerCase(); return nm ? (E.vaistai || []).find(v => [v.id, v.name, dn(v)].some(x => String(x || '').toLowerCase() === nm)) : null; };
-  const BLP = ['Šviežias pilnas kraujas', 'Eritrocitų masė', 'Plazma'], FLP = ['Ringerio laktatas', 'NaCl 0,9 %', 'Hipertoninis NaCl'];
+  const BLP = ['Šviežias visas kraujas', 'Eritrocitų masė', 'Plazma'], FLP = ['Ringerio laktatas', 'NaCl 0,9 %', 'Hipertoninis NaCl'];
   const VFS = [['rr', 'KD', 'k./min', [8, 12, 16, 20, 24, 30]], ['spo2', 'SpO₂', '%', [88, 90, 92, 94, 96, 98]], ['hr', 'Pulsas', 'k./min', [50, 60, 80, 100, 120, 140, 'nečiuopiamas']],
     ['bp', 'AKS', 'mm Hg', null], ['pain', 'Skausmas', '0–10', null], ['gcs', 'GKS', '3–15', [15, 14, 13, 12, 9, 8, 6, 3]]];
   const BPQ = [[70, 80, 90, 100, 120, 140], [40, 50, 60, 70, 80, 90]];
@@ -1320,7 +1320,7 @@ const MC = (() => {
         // skysčiai ir kraujas
         const w = typeof KR !== 'undefined' ? LS.get(TCFG.pre + 'wbb', null) : null;
         if (w && typeof w === 'object' && (w.t2 || w.don || w.donG) && !s.rows.some(r => r.src === 'kr'))
-          h += `<button class="mqsug" data-sa="kr"><span><b>Šviežias pilnas kraujas</b><small>iš kraujo banko įrašo${w.don || w.donG ? ': donoras ' + esc([w.don, w.donG].filter(Boolean).join(' ')) : ''}${w.t2 ? ' · ' + hm(+w.t2) : ''}</small></span><b>Įrašyti ›</b></button>`;
+          h += `<button class="mqsug" data-sa="kr"><span><b>Šviežias visas kraujas</b><small>iš kraujo banko įrašo${w.don || w.donG ? ': donoras ' + esc([w.don, w.donG].filter(Boolean).join(' ')) : ''}${w.t2 ? ' · ' + hm(+w.t2) : ''}</small></span><b>Įrašyti ›</b></button>`;
         const F = SH.fl, isB = BLP.indexOf(F.name) >= 0, amts = F.man ? ['250 ml', '500 ml', '1000 ml', '1 vnt.'] : !F.name ? [] : isB ? ['1 vnt.', '2 vnt.'] : F.name === 'Hipertoninis NaCl' ? ['250 ml'] : ['250 ml', '500 ml', '1000 ml'];
         h += '<div class="mqlab">Kraujo produktai</div><div class="mqrow">' + BLP.map(p => `<button class="mqc${!F.man && F.name === p ? ' on' : ''}" data-sa="flp" data-v="${esc(p)}" aria-pressed="${!F.man && F.name === p}">${esc(p)}</button>`).join('') + '</div>' +
           '<div class="mqlab">Skysčiai</div><div class="mqrow">' + FLP.map(p => `<button class="mqc${!F.man && F.name === p ? ' on' : ''}" data-sa="flp" data-v="${esc(p)}" aria-pressed="${!F.man && F.name === p}">${esc(p)}</button>`).join('') + '</div>' +
@@ -1522,12 +1522,12 @@ const MC = (() => {
       }
       case 'kr': {
         const w = LS.get(TCFG.pre + 'wbb', null) || {};
-        const note = w.don || w.donG ? 'Šviežias pilnas kraujas – donoras ' + [w.don, w.donG].filter(Boolean).join(' ') : '';
+        const note = w.don || w.donG ? 'Šviežias visas kraujas – donoras ' + [w.don, w.donG].filter(Boolean).join(' ') : '';
         return commit(s => {
-          const x = { g: 'bl', name: 'Šviežias pilnas kraujas', dose: '', route: '', time: w.t2 ? hm(+w.t2) : nowHM(), src: 'kr' };
+          const x = { g: 'bl', name: 'Šviežias visas kraujas', dose: '', route: '', time: w.t2 ? hm(+w.t2) : nowHM(), src: 'kr' };
           const o = s.rows.find(r => r.src === 'kr'); if (o) Object.assign(o, x); else s.rows.push(x);
           if (note && s.txTxt.indexOf(note) < 0) s.txTxt = [s.txTxt.trim(), note].filter(Boolean).join('; ');
-        }, 'Įrašyta: šviežias pilnas kraujas');
+        }, 'Įrašyta: šviežias visas kraujas');
       }
       // sužalojimas
       case 'mkt': SH.t = v; tool = v; return shRender();
@@ -2459,9 +2459,9 @@ const NB = (() => {
   return { view, act, status, total: () => total(get()), calc, uop, drops };
 })();
 
-// ───────── Šviežias pilnas kraujas (KR) – eiga žingsniais; duomenys – sarasai.js E.wbb (tik ETC gide) ─────────
-// Transfuzija – ne mokymosi medžiaga: būtinas pilno kraujo mokymo kursas
-const WB_NOTE = '<div class="warn wbn"><b>Tai nėra mokymosi medžiaga.</b> Norint tinkamai išmokti pilno kraujo transfuziją, reikia baigti pilno kraujo mokymo kursą.<a class="wbl" href="https://thor.podia.com/" target="_blank" rel="noopener">Pilno kraujo mokymo kursas ↗<small>thor.podia.com</small></a></div>';
+// ───────── Šviežias visas kraujas (KR) – kontrolinis sąrašas ir mokymosi medžiaga; duomenys – sarasai.js E.wbb (tik ETC gide) ─────────
+// Medžiaga neatstoja praktinio mokymo: būtinas viso kraujo mokymo kursas
+const WB_NOTE = '<div class="warn wbn"><b>Medžiaga neatstoja praktinio mokymo.</b> Kraują imti ir perpilti gali tik baigę viso kraujo mokymo kursą.<a class="wbl" href="https://thor.podia.com/" target="_blank" rel="noopener">Viso kraujo mokymo kursas ↗<small>thor.podia.com</small></a></div>';
 const KR = (() => {
   const KEY = TCFG.pre + 'wbb';
   const D = () => E.wbb || { steps: [] };
@@ -2483,37 +2483,53 @@ const KR = (() => {
     const s = get(), st = D().steps[s.s], any = Object.keys(s.ck).some(k => s.ck[k].length) || s.t1 || s.t2;
     return any && st ? (s.s + 1) + ' žingsnis – ' + st.pav : '';
   }
-  function view() {
+  const itT = it => typeof it === 'string' ? it : (it && it.t) || '';
+  const srcList = a => '<ul class="krsl">' + (a || []).map(x => '<li>' + (x[1] ? `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>` : esc(x[0])) + '</li>').join('') + '</ul>';
+  const modes = m => `<div class="seg krm" role="tablist"><button role="tab" aria-selected="${m !== 'k'}" class="${m !== 'k' ? 'on' : ''}" data-act="kr-m" data-k="a">Kontrolinis sąrašas</button><button role="tab" aria-selected="${m === 'k'}" class="${m === 'k' ? 'on' : ''}" data-act="kr-m" data-k="k">Mokymosi medžiaga</button></div>`;
+  function course() {
+    const K = D().kursas || [];
+    let h = '<h1>Kraujo transfuzija</h1><p class="muted mt0">Šviežias visas kraujas – vaikščiojantis kraujo bankas</p>' + WB_NOTE + modes('k');
+    h += '<p class="muted">Kuopos transfuzijų kurso medžiaga: kraujas ir krešėjimas, hemoraginis šokas, kada transfuzuoti, kraujo produktai. Atlikimo žingsniai – skiltyje „Kontrolinis sąrašas“.</p>';
+    h += K.map((x, i) => `<details class="alt krk"${i === 0 ? ' open' : ''}><summary>${esc(x.pav)}</summary><div class="krkb">${skRefsKR(x.html, true)}</div></details>`).join('');
+    if ((D().video || []).length) h += '<h3>Vaizdo įrašai</h3>' + srcList(D().video);
+    h += row('#/igudis/23', 'Kraujo grupės nustatymas ir kraujo transfuzija', 'Įgūdis #23') + row('#/igudis/40', 'Hemoraginio šoko atpažinimas ir žalos kontrolės gaivinimas', 'Įgūdis #40') + row('#/p/kraujas', 'Kraujo suderinamumas', 'ABO ir RhD lentelė');
+    if ((D().kursoSaltiniai || []).length) h += expl(srcList(D().kursoSaltiniai), 'Šaltiniai');
+    return h;
+  }
+  function view(m) {
+    if (m === 'mokymasis') return course();
     const s = get(), S = D().steps, st = S[s.s];
     if (!st) return '<h1>Kraujo transfuzija</h1><p class="muted">Duomenų nėra.</p>';
-    let h = '<h1>Kraujo transfuzija</h1><p class="muted mt0">Šviežias pilnas kraujas – vaikščiojantis kraujo bankas</p>' + WB_NOTE;
-    h += '<p class="muted">„Vaikščiojantis kraujo bankas“ – eiga žingsniais. Sprendžia ir vadovauja gydytojas; kuopos protokolas – viršesnis.</p>';
-    h += '<div class="krst" role="tablist">' + S.map((x, i) => { const c = (s.ck[x.id] || []).length, done = c === x.items.length; return `<button role="tab" aria-selected="${i === s.s}" class="${i === s.s ? 'on' : ''}${done ? ' done' : ''}" data-act="kr-s" data-k="${i}"><b>${i + 1}</b><small>${esc(x.pav)}</small></button>`; }).join('') + '</div>';
-    const ck = s.ck[st.id] || [];
-    h += `<section class="krc"><div class="nlh"><span class="nn">${s.s + 1}</span><b>${esc(st.pav)}</b><small class="krn">${ck.length} / ${st.items.length}</small></div>${st.sub ? '<p class="muted">' + esc(st.sub) + '</p>' : ''}`;
-    h += '<div class="cl">' + st.items.map((it, i) => `<div class="ck${ck.indexOf(i) >= 0 ? ' on' : ''}" data-act="kr-ck" data-k="${i}" role="checkbox" tabindex="0" aria-checked="${ck.indexOf(i) >= 0}"><span class="bx">✓</span><span class="t">${skRefsKR(it)}</span></div>`).join('') + '</div>';
-    if (st.id === 'don') {
+    let h = '<h1>Kraujo transfuzija</h1><p class="muted mt0">Šviežias visas kraujas – vaikščiojantis kraujo bankas</p>' + WB_NOTE + modes('a');
+    h += '<p class="muted">Atlikite eilės tvarka ir pažymėkite. <b class="krkk">★</b> – kritinis saugumo žingsnis, kurio praleisti negalima. Sprendžia ir vadovauja gydytojas; kuopos protokolas – viršesnis.</p>';
+    h += '<div class="krst" role="tablist">' + S.map((x, i) => { const c = (s.ck[x.id] || []).length, done = c === x.items.length; return `<button role="tab" aria-selected="${i === s.s}" class="${i === s.s ? 'on' : ''}${done ? ' done' : ''}" data-act="kr-s" data-k="${i}"><b>${esc(x.l || String(i + 1))}</b><small>${esc(x.pav)}</small></button>`; }).join('') + '</div>';
+    const ck = s.ck[st.id] || [], code = i => st.l && st.l !== '✚' ? st.l + (i + 1) : '';
+    h += `<section class="krc"><div class="nlh"><span class="nn">${esc(st.l || String(s.s + 1))}</span><b>${esc(st.pil || st.pav)}</b><small class="krn">${ck.length} / ${st.items.length}</small></div>${st.sub ? '<p class="muted">' + skRefsKR(st.sub) + '</p>' : ''}`;
+    h += '<div class="cl">' + st.items.map((it, i) => { const k = it && it.k, on = ck.indexOf(i) >= 0; return `<div class="ck${on ? ' on' : ''}${k ? ' krk1' : ''}" data-act="kr-ck" data-k="${i}" role="checkbox" tabindex="0" aria-checked="${on}"><span class="bx">✓</span><span class="t">${code(i) ? `<b class="krid">${code(i)}${k ? ' ★' : ''}</b> ` : ''}${skRefsKR(itT(it))}${k ? '<span class="sr"> (kritinis žingsnis)</span>' : ''}</span></div>`; }).join('') + '</div>';
+    if (st.tbl && st.tbl.h.length === 3) h += '<div class="krrx">' + st.tbl.rows.map(r => `<div><b>${esc(r[0])}</b><p><span>${esc(st.tbl.h[1])}:</span> ${esc(r[1])}</p><p><span>${esc(st.tbl.h[2])}:</span> ${esc(r[2])}</p></div>`).join('') + '</div>' + (st.tbl.note ? '<p class="muted">' + esc(st.tbl.note) + '</p>' : '');
+    else if (st.tbl) h += `<div class="tw krtb"><table><tr>${st.tbl.h.map(x => '<th>' + esc(x) + '</th>').join('')}</tr>${st.tbl.rows.map(r => '<tr>' + r.map((x, j) => (j === 0 && st.tbl.h.length === 3 ? '<td><b>' + esc(x) + '</b></td>' : '<td>' + esc(x) + '</td>')).join('') + '</tr>').join('')}</table></div>${st.tbl.note ? '<p class="muted">' + esc(st.tbl.note) + '</p>' : ''}`;
+    if (st.note) h += `<p class="muted">${esc(st.note)}</p>`;
+    if (st.inp) {
       const gsel = (k, v) => '<div class="krg" role="group">' + GR.map(g => `<button class="${v === g ? 'on' : ''}" data-act="kr-g" data-f="${k}" data-k="${g}" aria-pressed="${v === g}">${g}</button>`).join('') + '</div>';
       h += `<div class="lbl">Donoras</div><input class="inp" data-kr="don" maxlength="40" autocomplete="off" placeholder="Šaukinys / ID" value="${esc(s.don)}" aria-label="Donoras">${gsel('donG', s.donG)}`;
       h += `<div class="lbl">Recipientas</div><input class="inp" data-kr="gav" maxlength="40" autocomplete="off" placeholder="Šaukinys / ID" value="${esc(s.gav)}" aria-label="Recipientas">${gsel('gavG', s.gavG)}`;
     }
     const tline = (k, lb) => `<div class="krt"><span>${lb}</span>${s[k] ? `<b>${hm(s[k])}</b><small data-ago-min="${s[k]}">prieš ${mins(s[k])} min</small><button class="btn sm" data-act="kr-t0" data-k="${k}">Iš naujo</button>` : `<button class="btn sm pri" data-act="kr-t" data-k="${k}">Žymėti dabar</button>`}</div>`;
-    if (st.id === 'pae') h += tline('t1', 'Paėmimo pradžia');
-    if (st.id === 'per') h += tline('t2', 'Perpylimo pradžia');
+    if (st.tm === 't1') h += tline('t1', 'Paėmimo pradžia');
+    if (st.tm === 't2') h += tline('t2', 'Perpylimo pradžia');
     if (st.warn) h += `<p class="ltpa">${esc(st.warn)}</p>`;
     h += '</section>';
     h += '<div class="pn">' + (s.s > 0 ? `<button class="btn" data-act="kr-s" data-k="${s.s - 1}">‹ ${esc(S[s.s - 1].pav)}</button>` : '<span></span>') + (s.s < S.length - 1 ? `<button class="btn pri0" data-act="kr-s" data-k="${s.s + 1}">${esc(S[s.s + 1].pav)} ›</button>` : '<span></span>') + '</div>';
-    if (D().reakcija) h += `<div class="warn wl"><b>Reakcija</b><div>${esc(D().reakcija)}</div></div>`;
     h += '<div class="acts"><button class="btn" data-act="kr-mist">Į Nukentėjusiojo kortelę</button><button class="btn" data-act="kr-clr">Naujas perpylimas</button></div>';
-    h += row('#/igudis/23', 'Kraujo grupės nustatymas ir kraujo transfuzija', 'Įgūdis #23') + row('#/p/kraujas', 'Kraujo suderinamumas', 'ABO ir RhD lentelė') + row('#/vaistas/kalcis', 'Kalcio gliukonatas', 'Po pirmojo vieneto');
-    if ((D().saltiniai || []).length) h += expl('<p class="muted">' + esc(D().saltiniai.join('; ')) + '</p>', 'Šaltiniai');
+    h += row('#/pilnas-kraujas/mokymasis', 'Mokymosi medžiaga', 'Krešėjimas, šokas, kada transfuzuoti, produktai') + row('#/igudis/23', 'Kraujo grupės nustatymas ir kraujo transfuzija', 'Įgūdis #23') + row('#/p/kraujas', 'Kraujo suderinamumas', 'ABO ir RhD lentelė') + row('#/vaistas/kalcis', 'Kalcio gliukonatas', 'Po pirmojo vieneto');
+    if ((D().saltiniai || []).length) h += expl(srcList(D().saltiniai), 'Šaltiniai');
     return h;
   }
   // „#23“ tekste – nuoroda į įgūdį
-  const skRefsKR = t => esc(t).replace(/#(\d{1,2})(?![\d])/g, (m, n) => (E.igudziai || []).some(k => String(k.id) === n) ? `<a href="#/igudis/${n}">#${n}</a>` : m);
+  const skRefsKR = (t, html) => (html ? t : esc(t)).replace(/(^|[^\w&"'\/])#(\d{1,2})(?![\d])/g, (m, p, n) => (E.igudziai || []).some(k => String(k.id) === n) ? `${p}<a href="#/igudis/${n}">#${n}</a>` : m);
   function toMist(s) {
-    const don = s.don || s.donG ? 'Šviežias pilnas kraujas – donoras ' + [s.don, s.donG].filter(Boolean).join(' ') : '';
-    const who = MC.addRows([{ g: 'bl', name: 'Šviežias pilnas kraujas', dose: '', route: '', time: s.t2 ? hm(s.t2) : '', src: 'kr' }], don);
+    const don = s.don || s.donG ? 'Šviežias visas kraujas – donoras ' + [s.don, s.donG].filter(Boolean).join(' ') : '';
+    const who = MC.addRows([{ g: 'bl', name: 'Šviežias visas kraujas', dose: '', route: '', time: s.t2 ? hm(s.t2) : '', src: 'kr' }], don);
     toast('Perkelta į kortelę' + (who ? ' – sužeistasis ' + who : ''));
   }
   function act(el, e) {
@@ -2526,6 +2542,7 @@ const KR = (() => {
       case 'kr-t': if (!['t1', 't2'].includes(d.k)) return; s[d.k] = Date.now(); break;
       case 'kr-t0': if (!['t1', 't2'].includes(d.k) || !confirm('Žymėti laiką iš naujo?')) return; s[d.k] = Date.now(); break;
       case 'kr-mist': toMist(s); return;
+      case 'kr-m': location.hash = d.k === 'k' ? '#/pilnas-kraujas/mokymasis' : '#/pilnas-kraujas'; return;
       case 'kr-clr': if (!confirm('Naujas perpylimas: išvalyti žymėjimus, donorą ir laikus?')) return; save(def()); render(); scrollTo(0, 0); return;
       default: return;
     }

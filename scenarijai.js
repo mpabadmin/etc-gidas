@@ -329,7 +329,7 @@ window.ETC.scenarijai = [
       "ok": false
      },
      {
-      "t": "TXA 2 g lėtai ir šildyti kraujo komponentai (pilnas kraujas arba 1:1:1)",
+      "t": "TXA 2 g lėtai ir šildyti kraujo komponentai (visas kraujas arba 1:1:1)",
       "ok": true
      }
     ],
@@ -1752,7 +1752,7 @@ window.ETC.scenarijai = [
     ]
    },
    {
-    "sit": "Punkte yra šaltai laikyto mažo titro O grupės pilno kraujo, plazmos ir eritrocitų. A klausia, ką perpilti pirmiausia.",
+    "sit": "Punkte yra šaltai laikyto mažo titro O grupės viso kraujo, plazmos ir eritrocitų. A klausia, ką perpilti pirmiausia.",
     "gp": {
      "AKS": "86/52",
      "ŠSD": "134"
@@ -1760,11 +1760,11 @@ window.ETC.scenarijai = [
     "klaus": "Kas perpilama pirmiausia?",
     "opt": [
      {
-      "t": "Eritrocitai ir plazma 1:1 – pilnas kraujas tik jų pritrūkus",
+      "t": "Eritrocitai ir plazma 1:1 – visas kraujas tik jų pritrūkus",
       "ok": false
      },
      {
-      "t": "Šaltai laikytas mažo titro O grupės pilnas kraujas",
+      "t": "Šaltai laikytas mažo titro O grupės visas kraujas",
       "ok": true
      },
      {
@@ -1772,7 +1772,7 @@ window.ETC.scenarijai = [
       "ok": false
      }
     ],
-    "why": "Hemoraginiam šokui pirmenybė – šaltai laikytas mažo titro O grupės pilnas kraujas; komponentai 1:1:1 ar 1:1 – žemiau eilėje. Kristaloidais šokas negydomas (#40).",
+    "why": "Hemoraginiam šokui pirmenybė – šaltai laikytas mažo titro O grupės visas kraujas; komponentai 1:1:1 ar 1:1 – žemiau eilėje. Kristaloidais šokas negydomas (#40).",
     "ref": [
      "#/p/kraujas",
      "#/igudis/40",
@@ -1788,19 +1788,19 @@ window.ETC.scenarijai = [
     "klaus": "Kas teisinga?",
     "opt": [
      {
-      "t": "Imti šviežią pilną kraują iš bet kurio savanorio, kurio žetone nurodyta ta pati grupė kaip sužeistojo",
+      "t": "Imti šviežią visą kraują iš bet kurio savanorio, kurio žetone nurodyta ta pati grupė kaip sužeistojo",
       "ok": false
      },
      {
-      "t": "Šviežias pilnas kraujas lauko sąlygomis netinka – toliau tik kristaloidai iki chirurgijos",
+      "t": "Šviežias visas kraujas lauko sąlygomis netinka – toliau tik kristaloidai iki chirurgijos",
       "ok": false
      },
      {
-      "t": "Iš anksto ištirtų donorų mažo titro O šviežias pilnas kraujas; neištirtas – tik mediko nurodymu",
+      "t": "Iš anksto ištirtų donorų mažo titro O šviežias visas kraujas; neištirtas – tik mediko nurodymu",
       "ok": true
      }
     ],
-    "why": "Antra pagal pirmenybę – iš anksto ištirtų donorų mažo titro O grupės šviežias pilnas kraujas. Žetono grupė – tik palyginimui; neištirtą šviežią pilną kraują – tik mediko nurodymu (#23).",
+    "why": "Antra pagal pirmenybę – iš anksto ištirtų donorų mažo titro O grupės šviežias visas kraujas. Žetono grupė – tik palyginimui; neištirtą šviežią visą kraują – tik mediko nurodymu (#23).",
     "ref": [
      "#/p/kraujas",
      "#/igudis/23"

@@ -86,7 +86,7 @@ function view(p, q) {
     case 'zymejimas': return VZ.view();
     case 'nudegimai': return NB.view();
     case 'mascal': return MS.view(q);
-    case 'pilnas-kraujas': return KR.view();
+    case 'pilnas-kraujas': return KR.view(p[1]);
     case 'scenarijai': return SC.view(p[1], q);
     case 'pacientas': return HUB.view(q);
     case 'qr': case 'qr-priimti': return QR.view(p[0]);

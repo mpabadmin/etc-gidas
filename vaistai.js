@@ -701,7 +701,7 @@ window.ETC.vaistai = [
     "tipas": "papild",
     "tccc26": true,
     "kam": "Medicinos personalui",
-    "ind": "Perpylus bet kokį kraujo produktą (įskaitant pilną kraują) – po pirmojo perpilto vieneto (TCCC 2026). Hiperkalemija su EKG pokyčiais arba K > 6,5 mmol/l (JTS, CGO).",
+    "ind": "Perpylus bet kokį kraujo produktą (įskaitant visą kraują) – po pirmojo perpilto vieneto (TCCC 2026). Hiperkalemija su EKG pokyčiais arba K > 6,5 mmol/l (JTS, CGO).",
     "kontra": "PCS: hiperkalcemija, hiperkalciurija, apsinuodijimas širdies glikozidais; vartojantiems širdies glikozidus (digoksiną) – kontraindikuotina, išskyrus gyvybei grėsmingą sunkią hipokalcemiją ar hiperkalemiją.",
     "dozes": [
       {

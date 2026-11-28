@@ -351,7 +351,15 @@ body.hasbar .gres{bottom:calc(126px + env(safe-area-inset-bottom))} /* virš su�
 .nbt{font-size:30px;font-weight:800;line-height:1.1}.nbt small{font-size:16px;font-weight:600;opacity:.85}
 .nbfl{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px;margin:0 0 8px}.nbfl small{display:block;font-size:13px;color:var(--tx2);line-height:1.4}.nbfl b{display:block;font-size:26px;margin:2px 0}
 /* ── Šviežias pilnas kraujas ── */
-.krst{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0 0 10px;scroll-margin-top:70px}
+.krst{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:0 0 10px;scroll-margin-top:70px}
+.krm{display:flex;margin:10px 0 8px;border:1px solid var(--line)}.krm button.on{background:var(--tx);color:var(--bg);font-weight:700}
+.krid{font-size:13px;color:var(--tx2);font-weight:700;white-space:nowrap}
+.ck.krk1{background:var(--ambbg);border-radius:8px;padding-left:8px;padding-right:8px;margin:2px 0}.ck.krk1 .t{font-weight:600}.ck.krk1 .krid{color:var(--amb)}.ck.krk1.on .t{font-weight:400}
+.krkk{color:var(--amb)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.krrx{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}.krrx>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}.krrx b{font-size:16px}.krrx p{margin:6px 0 0;font-size:15px;line-height:1.45}.krrx span{color:var(--tx2);font-weight:600}
+.krtb{margin:10px 0 4px}.krtb td,.krtb th{font-size:14px}
+.krsl{margin:6px 0;padding-left:18px;font-size:14px;line-height:1.45}.krsl li{margin:4px 0}.krsl a{color:var(--acc);overflow-wrap:anywhere}
+details.krk summary{font-size:17px;padding:4px 0}.krkb{font-size:15px;line-height:1.5}.krkb h3{font-size:16px;margin:14px 0 6px}.krkb ol,.krkb ul{padding-left:20px}.krkb li{margin:4px 0}.krkb .tw table,.krtb table{min-width:0}.krkb .tw table.w{min-width:520px}
 .krst button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;padding:6px 2px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--tx2);font:inherit}
 .krst button b{font-size:17px;color:var(--tx)}.krst button small{font-size:10px;line-height:1.1;overflow-wrap:anywhere}
 .krst button.done{background:var(--grnbg);border-color:var(--grnbg);color:var(--grn)}.krst button.done b{color:var(--grn)}
@@ -811,6 +819,7 @@ body.night .mqvf button.on{border:2px solid #fff}body.night .mqvf button.on span
 body.night .mqvf span,body.night .mqdisp small,body.night .hbtm small,body.night .row small,body.night .muted,body.night #nav a{color:#F5F5F5}
 body.night #nav a.on{background:#000;color:#fff;box-shadow:inset 0 0 0 1px #fff}
 body.night .ck.on .t{color:#F5F5F5}
+body.night .ck.krk1{background:#000;border:1px solid #fff}
 body.night .prog i,body.night .scprog i.d,body.night .qrprog i.d{background:#fff}body.night .prog,body.night .scprog i,body.night .qrprog i{background:#555}
 body.night .esme{border-left-color:#fff}
 body.night .rdl.on{background:#141414;box-shadow:0 0 0 6px #141414,-10px 0 0 #fff}
