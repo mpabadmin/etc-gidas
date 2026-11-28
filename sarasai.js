@@ -12,7 +12,7 @@ const E = window.ETC;
 const KOMP = 'Pagal kompetenciją', MED = 'Medicinos personalui', GYD = 'Gydytojui', INT = 'Intubuojantiems gydytojams';
 const link = (href, t, s) => `<a class="row" href="${href}"><div>${t}${s ? '<small>' + s + '</small>' : ''}</div><span class="ar">›</span></a>`;
 
-E.versija = '2026-11-28 v59 (Kraujo transfuzija: šviežio viso kraujo kontrolinis sąrašas A–H su rinkiniu, EldonCard ir reakcijų lentelėmis; mokymosi medžiaga iš transfuzijų kurso)';
+E.versija = '2026-11-28 v60 (paieška „pilnas kraujas“ randa „visas kraujas“; kraujo transfuzijos kontrolinis sąrašas ir mokymosi medžiaga – v59)';
 // Pranešimų priėmimo adresas: Google Apps Script žiniatinklio programos /exec URL (žr. tools/atsiliepimai.gs)
 E.atsiliepimai = { url: 'https://script.google.com/macros/s/AKfycbyUpzDmAClJ40FMltkHi21Ozc4PpItRr3u6yy4rU0DKNGe7JkRBnOr0y42wLwpJcBau/exec' };
 

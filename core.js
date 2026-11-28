@@ -184,7 +184,7 @@ function buildIdx() {
 }
 
 function results(q) {
-  const toks = norm(q).split(/\s+/).filter(Boolean);
+  const toks = norm(q).split(/\s+/).filter(Boolean).map(t => /^piln(as|o|a|u|am)$/.test(t) ? 'vis' + t.slice(4) : t); // „pilnas kraujas“ → „visas kraujas“ (terminas pakeistas 2026-11)
   if (!toks.length) return '<p class="muted">Ieškokite vaisto, įgūdžio ar veiksmo. Lietuviškos raidės nebūtinos.</p>';
   IDX = IDX || buildIdx();
   const hits = IDX.filter(e => toks.every(t => e.n.indexOf(t) >= 0)).map(e => {
