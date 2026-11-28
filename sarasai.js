@@ -716,6 +716,17 @@ return {
   ['JTS CPG „Prehospital Blood Transfusion“ (2020-10-30), JSOM 21(4)', 'https://jsomonline.org/?p=12616'],
   ['JTS Damage Control Resuscitation Quick Reference Guide (Medics/Corpsmen, 2023)', 'https://jts.health.mil/assets/docs/damage_control/Damage_Control_Resus_Quick_Reference_Guide_Medics_Corpsmen_2023.pdf']
  ],
+ nuorodos: [
+  ['#/pilnas-kraujas/mokymasis', 'Mokymosi medžiaga', 'Krešėjimas, šokas, kada transfuzuoti, produktai'],
+  ['#/igudis/23', 'Kraujo grupės nustatymas ir kraujo transfuzija', 'Įgūdis #23'],
+  ['#/p/kraujas', 'Kraujo suderinamumas', 'ABO ir RhD lentelė'],
+  ['#/vaistas/kalcis', 'Kalcio gliukonatas', 'Po pirmojo vieneto']
+ ],
+ kursoNuorodos: [
+  ['#/igudis/23', 'Kraujo grupės nustatymas ir kraujo transfuzija', 'Įgūdis #23'],
+  ['#/igudis/40', 'Hemoraginio šoko atpažinimas ir žalos kontrolės gaivinimas', 'Įgūdis #40'],
+  ['#/p/kraujas', 'Kraujo suderinamumas', 'ABO ir RhD lentelė']
+ ],
  // Mokymosi medžiaga – kuopos transfuzijų kurso paskaita „Kraujas, šokas ir transfuzija: nuo fiziologijos iki vaikščiojančio kraujo banko“ (2026-11)
  kursas: [
   {

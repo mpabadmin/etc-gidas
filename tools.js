@@ -2484,6 +2484,7 @@ const KR = (() => {
     return any && st ? (s.s + 1) + ' žingsnis – ' + st.pav : '';
   }
   const itT = it => typeof it === 'string' ? it : (it && it.t) || '';
+  const ex = (h, t) => `<details class="alt"><summary>${t}</summary>${h}</details>`; // core.js expl() yra tik ETC – KR kodas vienodas ETC ir PCC
   const srcList = a => '<ul class="krsl">' + (a || []).map(x => '<li>' + (x[1] ? `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])} ↗</a>` : esc(x[0])) + '</li>').join('') + '</ul>';
   const modes = m => `<div class="seg krm" role="tablist"><button role="tab" aria-selected="${m !== 'k'}" class="${m !== 'k' ? 'on' : ''}" data-act="kr-m" data-k="a">Kontrolinis sąrašas</button><button role="tab" aria-selected="${m === 'k'}" class="${m === 'k' ? 'on' : ''}" data-act="kr-m" data-k="k">Mokymosi medžiaga</button></div>`;
   function course() {
@@ -2492,8 +2493,8 @@ const KR = (() => {
     h += '<p class="muted">Kuopos transfuzijų kurso medžiaga: kraujas ir krešėjimas, hemoraginis šokas, kada transfuzuoti, kraujo produktai. Atlikimo žingsniai – skiltyje „Kontrolinis sąrašas“.</p>';
     h += K.map((x, i) => `<details class="alt krk"${i === 0 ? ' open' : ''}><summary>${esc(x.pav)}</summary><div class="krkb">${skRefsKR(x.html, true)}</div></details>`).join('');
     if ((D().video || []).length) h += '<h3>Vaizdo įrašai</h3>' + srcList(D().video);
-    h += row('#/igudis/23', 'Kraujo grupės nustatymas ir kraujo transfuzija', 'Įgūdis #23') + row('#/igudis/40', 'Hemoraginio šoko atpažinimas ir žalos kontrolės gaivinimas', 'Įgūdis #40') + row('#/p/kraujas', 'Kraujo suderinamumas', 'ABO ir RhD lentelė');
-    if ((D().kursoSaltiniai || []).length) h += expl(srcList(D().kursoSaltiniai), 'Šaltiniai');
+    h += (D().kursoNuorodos || []).map(x => row(x[0], x[1], x[2])).join('');
+    if ((D().kursoSaltiniai || []).length) h += ex(srcList(D().kursoSaltiniai), 'Šaltiniai');
     return h;
   }
   function view(m) {
@@ -2520,14 +2521,15 @@ const KR = (() => {
     if (st.warn) h += `<p class="ltpa">${esc(st.warn)}</p>`;
     h += '</section>';
     h += '<div class="pn">' + (s.s > 0 ? `<button class="btn" data-act="kr-s" data-k="${s.s - 1}">‹ ${esc(S[s.s - 1].pav)}</button>` : '<span></span>') + (s.s < S.length - 1 ? `<button class="btn pri0" data-act="kr-s" data-k="${s.s + 1}">${esc(S[s.s + 1].pav)} ›</button>` : '<span></span>') + '</div>';
-    h += '<div class="acts"><button class="btn" data-act="kr-mist">Į Nukentėjusiojo kortelę</button><button class="btn" data-act="kr-clr">Naujas perpylimas</button></div>';
-    h += row('#/pilnas-kraujas/mokymasis', 'Mokymosi medžiaga', 'Krešėjimas, šokas, kada transfuzuoti, produktai') + row('#/igudis/23', 'Kraujo grupės nustatymas ir kraujo transfuzija', 'Įgūdis #23') + row('#/p/kraujas', 'Kraujo suderinamumas', 'ABO ir RhD lentelė') + row('#/vaistas/kalcis', 'Kalcio gliukonatas', 'Po pirmojo vieneto');
-    if ((D().saltiniai || []).length) h += expl(srcList(D().saltiniai), 'Šaltiniai');
+    h += `<div class="acts"><button class="btn" data-act="kr-mist">${TCFG.krLog ? 'Į skysčius ir kortelę' : 'Į Nukentėjusiojo kortelę'}</button><button class="btn" data-act="kr-clr">Naujas perpylimas</button></div>`;
+    h += (D().nuorodos || []).map(x => row(x[0], x[1], x[2])).join('');
+    if ((D().saltiniai || []).length) h += ex(srcList(D().saltiniai), 'Šaltiniai');
     return h;
   }
   // „#23“ tekste – nuoroda į įgūdį
   const skRefsKR = (t, html) => (html ? t : esc(t)).replace(/(^|[^\w&"'\/])#(\d{1,2})(?![\d])/g, (m, p, n) => (E.igudziai || []).some(k => String(k.id) === n) ? `${p}<a href="#/igudis/${n}">#${n}</a>` : m);
   function toMist(s) {
+    if (TCFG.krLog) { if (!s.t2) { s.t2 = Date.now(); save(s); } TCFG.krLog(s); render(); return; } // PCC: į skysčių balansą (ir iš jo – į kortelę)
     const don = s.don || s.donG ? 'Šviežias visas kraujas – donoras ' + [s.don, s.donG].filter(Boolean).join(' ') : '';
     const who = MC.addRows([{ g: 'bl', name: 'Šviežias visas kraujas', dose: '', route: '', time: s.t2 ? hm(s.t2) : '', src: 'kr' }], don);
     toast('Perkelta į kortelę' + (who ? ' – sužeistasis ' + who : ''));
