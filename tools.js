@@ -2939,7 +2939,7 @@ const REM = (() => {
 
 // ───────── Perdavimas QR kodu (QR): siųsti ir priimti be interneto ─────────
 const QR = (() => {
-  const APP = TCFG.app || (TCFG.pre === 'etc-' ? 'etc' : 'march'), APPN = { etc: 'ETC', march: 'March', pcc: 'PCC' }, CH = 260, PRE = 'EG1';
+  const APP = TCFG.app || (TCFG.pre === 'etc-' ? 'etc' : 'march'), APPN = { etc: 'Role 1', march: 'March', pcc: 'PCC' }, CH = 260, PRE = 'EG1';
   let sel = null, frames = [], fi = 0, tmr = 0, wl = null, stream = null, loop = 0, rx = null, got = null, err = '', busy = false;
   const PARTS = () => [['m', 'MIST ir laikai']].concat(typeof PC !== 'undefined' ? [['p', 'Stebėjimo lapas, skysčiai, priežiūra']] : [], typeof VZ !== 'undefined' ? [['z', 'Vaistai']] : [], typeof NB !== 'undefined' ? [['n', 'Nudegimai']] : [], typeof KR !== 'undefined' ? [['w', 'Kraujo transfuzija']] : [], [['9', '9-Line']]);
   const has = k => {

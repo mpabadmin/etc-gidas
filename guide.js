@@ -12,7 +12,7 @@ const GUIDE = (() => {
   const svg = (k, c) => `<svg class="${c || 'gdi'}" viewBox="0 0 24 24" aria-hidden="true">${(IC[k] || k).split('|').map(d => `<path d="${d}"/>`).join('')}</svg>`;
   const txt = s => s.replace(/\{(\w+)\}/g, (m, k) => IC[k] ? svg(k, 'gdii') : m);
   const STEPS = [
-  { ic: 'M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7z|M12 8v6M9 11h6', t: 'ETC gidas', p: 'Atminties priemonė traumos komandai <b>Role 1</b> punkte pagal European Trauma Course: kas ką daro komandoje, ką daryti situacijai blogėjant, vaistų dozės. Veikia be interneto.' },
+  { ic: 'M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7z|M12 8v6M9 11h6', t: 'Role 1 gidas', p: 'Atminties priemonė traumos komandai <b>Role 1</b> punkte pagal European Trauma Course: kas ką daro komandoje, ką daryti situacijai blogėjant, vaistų dozės. Veikia be interneto.' },
   { ic: 'M4 8h12v12H4z|M8 4h12v12|M7 13h6|M7 16h4', t: 'Apatinė juosta', p: '<b>Pacientas</b> – sužeistųjų kortelės, <b>Sąrašai</b> – visi kontroliniai sąrašai, <b>Vaistai</b> – dozės ir skaičiuoklė, <b>Įgūdžiai</b> su video, <b>Treniruotė</b> – situacijos ir dozių patikra. Mygtukas <b>ⓘ</b> prie punkto – paaiškinimas.' },
   { ic: 'M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z|M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2', t: 'Mano vaidmuo', p: 'Pradžioje pasirinkite <b>A</b>, <b>B</b> arba <b>C</b> – atsidarys jūsų pirminės apžiūros sąrašas. A – kvėpavimo takai ir vadovavimas, B – kvėpavimas, C – kraujotaka. Atliktą punktą pažymėkite paspausdami.' },
   { ic: 'M12 3 2 21h20z|M12 10v5M12 18h.01', t: 'Escape planai', p: 'Raudoni mygtukai pradžioje – <b>masyvus kraujavimas</b>, <b>kvėpavimo takų obstrukcija</b> ir <b>trauminis širdies sustojimas</b>. Atidarykite, kai situacija blogėja: žingsniai ir kas už ką atsakingas.' },
