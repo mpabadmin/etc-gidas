@@ -1,12 +1,12 @@
-# ETC gidas
+# Role 1 gidas (buvęs „ETC gidas“)
 
-1040 medkuopos atminties priemonė pagal European Trauma Course (ETC). Veikia telefone kaip programėlė (PWA), be interneto.
+1040 medkuopos atminties priemonė Role 1 traumos komandai pagal European Trauma Course (ETC). Nuo v61 (2026-12-03) vadinasi „Role 1 gidas“; adresas, saugyklos raktai (`etc-…`) ir repozitorija nepakeisti. Veikia telefone kaip programėlė (PWA), be interneto.
 Adresas: https://etc.1040medkuopa.lt
 
 ## Sandara (vienas režimas, nuo v50)
 - **Pradžia** – Escape planų plytelės, vaidmenys (A, B, C → pirminės apžiūros sąrašai) ir įrankių plytelės. Paaiškinimai – po ⓘ mygtuku arba suskleistoje dalyje „Paaiškinimas“ / „Šaltiniai“.
 - **Apatinė juosta** – Pradžia, Pacientas, Sąrašai, Vaistai (dozės pagal svorį), Įgūdžiai (48 įgūdžiai: žingsniai, svarbu, klaidos, iliustracijos, video, įsivertinimas), Treniruotė (situacijos, dozių patikra, temos). Paieška ir Nustatymai – antraštėje.
-- **Įrankiai** (`tools.js`) – Nukentėjusiojo kortelė (DD1380; `#/pacientas?t=kortele`: kūno schema su žymėmis, požymiai, gydymas, keli sužeistieji), popierinės kortelės nuskaitymas (`#/skenuoti`), perdavimas QR kodu (`#/qr`, priima ETC, March ir PCC gidai; asmens duomenų kode nėra), 9-Line MEDEVAC (`#/9line`, GPS → MGRS), SITREP, GKS skaičiuoklė (`#/gks`), 10s triažas (`#/tst`), Mascal, nudegimai ir nušalimai, kraujo transfuzija, vaistų žymėjimas. Duomenys – tik telefone (`localStorage`, raktai `etc-…`).
+- **Įrankiai** (`tools.js`) – Nukentėjusiojo kortelė (DD1380; `#/pacientas?t=kortele`: kūno schema su žymėmis, požymiai, gydymas, keli sužeistieji), popierinės kortelės nuskaitymas (`#/skenuoti`), perdavimas QR kodu (`#/qr`, priima Role 1 (ETC), March ir PCC gidai; asmens duomenų kode nėra), 9-Line MEDEVAC (`#/9line`, GPS → MGRS), SITREP, GKS skaičiuoklė (`#/gks`), 10s triažas (`#/tst`), Mascal, nudegimai ir nušalimai, kraujo transfuzija, vaistų žymėjimas. Duomenys – tik telefone (`localStorage`, raktai `etc-…`).
 - **Įdiegimas** – instrukcija Android ir iPhone (#/idiegimas) su QR kodu; Nustatymuose – iliustracijų išsaugojimas naudojimui be interneto.
 - **Pranešimai** – mygtukas viršuje: komentaras + ekrano vaizdas → Google lentelė (žr. `tools/ATSILIEPIMAI.md`).
 

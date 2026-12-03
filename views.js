@@ -345,7 +345,7 @@ const V = {
       '<li>Atidarykite <b>etc.1040medkuopa.lt</b> naršyklėje <b>Chrome</b>.</li>' +
       '<li>Jei apačioje pasirodo pasiūlymas „Įdiegti programą“ – paspauskite jį. Jei ne – viršuje dešinėje paspauskite meniu <b>⋮</b>.</li>' +
       '<li>Pasirinkite <b>„Įdiegti programą“</b> arba <b>„Pridėti prie pradžios ekrano“</b> ir patvirtinkite <b>„Įdiegti“</b>.</li>' +
-      '<li>Ženkliukas <b>„ETC gidas“</b> atsiras pradžios ekrane ir programų sąraše.</li></ol>' +
+      '<li>Ženkliukas <b>„Role 1 gidas“</b> atsiras pradžios ekrane ir programų sąraše.</li></ol>' +
       '<p class="muted">Samsung naršyklėje: meniu ☰ → „Pridėti puslapį prie“ → „Pradžios ekranas“.</p>' +
       '<h2>iPhone / iPad</h2>' +
       '<p class="muted">iPhone neturi mygtuko „Įdiegti“ – programėlė pridedama per „Bendrinti“. Tinka Safari arba Chrome (iOS 16.4 ar naujesnė). Jei nuorodą atidarėte Messenger, Facebook ar kitoje programėlėje, pirmiausia atidarykite ją naršyklėje: <b>⋯</b> arba kompaso ženkliukas → <b>„Atidaryti Safari“</b> (angl. „Open in Safari“).</p>' +
@@ -353,7 +353,7 @@ const V = {
       '<li>Adreso juostoje įveskite <b>etc.1040medkuopa.lt</b> ir palaukite, kol puslapis visiškai įsikels.</li>' +
       '<li>Paspauskite <b>„Bendrinti“</b> – kvadratą su rodykle aukštyn. iOS 26: pirmiausia paspauskite <b>⋯</b> apačioje, tada <b>„Bendrinti“</b>. Senesnėse iOS mygtukas yra apačioje per vidurį.</li>' +
       '<li>Sąraše slinkite žemyn ir pasirinkite <b>„Įtraukti į pradžios ekraną“</b> (angl. „Add to Home Screen“). Nematote – paspauskite <b>„Rodyti daugiau“</b> (angl. „View More“) arba sąrašo apačioje <b>„Redaguoti veiksmus…“</b> ir jį pridėkite.</li>' +
-      '<li>Pavadinimą palikite <b>„ETC gidas“</b>. Jei matote jungiklį <b>„Atidaryti kaip žiniatinklio programą“</b> (angl. „Open as Web App“) – jis turi būti įjungtas.</li>' +
+      '<li>Pavadinimą palikite <b>„Role 1 gidas“</b>. Jei matote jungiklį <b>„Atidaryti kaip žiniatinklio programą“</b> (angl. „Open as Web App“) – jis turi būti įjungtas.</li>' +
       '<li>Paspauskite <b>„Įtraukti“</b> (angl. „Add“) viršuje dešinėje – ženkliukas atsiras pradžios ekrane.</li></ol>' +
       '<p><b>Chrome</b></p><ol class="steps">' +
       '<li>Atidarykite <b>etc.1040medkuopa.lt</b>.</li>' +

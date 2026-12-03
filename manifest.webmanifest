@@ -1,7 +1,7 @@
 {
-  "name": "ETC gidas – 1040 medkuopa",
-  "short_name": "ETC gidas",
-  "description": "ETC traumos komandos (A, B, C) gidas",
+  "name": "Role 1 gidas – 1040 medkuopa",
+  "short_name": "Role 1 gidas",
+  "description": "Role 1 traumos komandos (A, B, C) gidas pagal European Trauma Course (ETC)",
   "lang": "lt",
   "start_url": "./",
   "scope": "./",

@@ -112,7 +112,7 @@ function render() {
   try { app.innerHTML = (PT_BAR.indexOf(p[0]) >= 0 ? PT.bar() : '') + view(p, q) + pb; }
   catch (err) { console.error(err); app.innerHTML = '<h1>Klaida</h1><p class="muted">Nepavyko atidaryti puslapio. Patikrinkite turinio failus.</p>'; }
   try { HUB.nav(); } catch (e) { console.error(e); }
-  { const h1 = app.querySelector('h1'), t = h1 ? h1.textContent.replace(/\s+/g, ' ').trim() : ''; document.title = p.length && t ? t + ' · ETC gidas' : 'ETC gidas'; } // naršyklės skirtukas, istorija
+  { const h1 = app.querySelector('h1'), t = h1 ? h1.textContent.replace(/\s+/g, ' ').trim() : ''; document.title = p.length && t ? t + ' · Role 1 gidas' : 'Role 1 gidas'; } // naršyklės skirtukas, istorija
   // MIST sužeistųjų skirtukai: pasirinktas – matomas
   app.querySelectorAll('.ptabs').forEach(sc => { const b = sc.querySelector('button.on'), add = sc.querySelector('.add'); if (b && sc.scrollWidth > sc.clientWidth) { const av = sc.clientWidth - (add ? add.offsetWidth + 12 : 0); sc.scrollLeft = Math.max(0, b.offsetLeft - (av - b.offsetWidth) / 2); } });
   try { QR.after(p[0]); DICT.enhance(app); SK.after(p[0]); } catch (e) { console.error(e); }
