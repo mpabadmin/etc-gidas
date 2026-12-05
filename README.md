@@ -1,7 +1,7 @@
 # Role 1 gidas (buvęs „ETC gidas“)
 
 1040 medkuopos atminties priemonė Role 1 traumos komandai pagal European Trauma Course (ETC). Nuo v61 (2026-12-03) vadinasi „Role 1 gidas“; adresas, saugyklos raktai (`etc-…`) ir repozitorija nepakeisti. Veikia telefone kaip programėlė (PWA), be interneto.
-Adresas: https://etc.1040medkuopa.lt
+Adresas: https://role.1040medkuopa.lt (Cloudflare Worker „role-gidas“ perduoda užklausas į GitHub Pages). Senasis https://etc.1040medkuopa.lt (GitHub Pages, CNAME) kol kas irgi veikia; localStorage duomenys kiekvienam adresui atskiri.
 
 ## Sandara (vienas režimas, nuo v50)
 - **Pradžia** – Escape planų plytelės, vaidmenys (A, B, C → pirminės apžiūros sąrašai) ir įrankių plytelės. Paaiškinimai – po ⓘ mygtuku arba suskleistoje dalyje „Paaiškinimas“ / „Šaltiniai“.

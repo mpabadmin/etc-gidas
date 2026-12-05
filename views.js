@@ -342,7 +342,7 @@ const V = {
     if (installed()) h += '<div class="card">Ši programėlė jau įdiegta šiame įrenginyje.</div>';
     else if (installEv) h += '<button class="btn" data-act="install" style="width:100%;margin:6px 0 10px">Įdiegti dabar</button>';
     h += '<h2>Android (Chrome)</h2><ol class="steps">' +
-      '<li>Atidarykite <b>etc.1040medkuopa.lt</b> naršyklėje <b>Chrome</b>.</li>' +
+      '<li>Atidarykite <b>role.1040medkuopa.lt</b> naršyklėje <b>Chrome</b>.</li>' +
       '<li>Jei apačioje pasirodo pasiūlymas „Įdiegti programą“ – paspauskite jį. Jei ne – viršuje dešinėje paspauskite meniu <b>⋮</b>.</li>' +
       '<li>Pasirinkite <b>„Įdiegti programą“</b> arba <b>„Pridėti prie pradžios ekrano“</b> ir patvirtinkite <b>„Įdiegti“</b>.</li>' +
       '<li>Ženkliukas <b>„Role 1 gidas“</b> atsiras pradžios ekrane ir programų sąraše.</li></ol>' +
@@ -350,18 +350,19 @@ const V = {
       '<h2>iPhone / iPad</h2>' +
       '<p class="muted">iPhone neturi mygtuko „Įdiegti“ – programėlė pridedama per „Bendrinti“. Tinka Safari arba Chrome (iOS 16.4 ar naujesnė). Jei nuorodą atidarėte Messenger, Facebook ar kitoje programėlėje, pirmiausia atidarykite ją naršyklėje: <b>⋯</b> arba kompaso ženkliukas → <b>„Atidaryti Safari“</b> (angl. „Open in Safari“).</p>' +
       '<p><b>Safari</b></p><ol class="steps">' +
-      '<li>Adreso juostoje įveskite <b>etc.1040medkuopa.lt</b> ir palaukite, kol puslapis visiškai įsikels.</li>' +
+      '<li>Adreso juostoje įveskite <b>role.1040medkuopa.lt</b> ir palaukite, kol puslapis visiškai įsikels.</li>' +
       '<li>Paspauskite <b>„Bendrinti“</b> – kvadratą su rodykle aukštyn. iOS 26: pirmiausia paspauskite <b>⋯</b> apačioje, tada <b>„Bendrinti“</b>. Senesnėse iOS mygtukas yra apačioje per vidurį.</li>' +
       '<li>Sąraše slinkite žemyn ir pasirinkite <b>„Įtraukti į pradžios ekraną“</b> (angl. „Add to Home Screen“). Nematote – paspauskite <b>„Rodyti daugiau“</b> (angl. „View More“) arba sąrašo apačioje <b>„Redaguoti veiksmus…“</b> ir jį pridėkite.</li>' +
       '<li>Pavadinimą palikite <b>„Role 1 gidas“</b>. Jei matote jungiklį <b>„Atidaryti kaip žiniatinklio programą“</b> (angl. „Open as Web App“) – jis turi būti įjungtas.</li>' +
       '<li>Paspauskite <b>„Įtraukti“</b> (angl. „Add“) viršuje dešinėje – ženkliukas atsiras pradžios ekrane.</li></ol>' +
       '<p><b>Chrome</b></p><ol class="steps">' +
-      '<li>Atidarykite <b>etc.1040medkuopa.lt</b>.</li>' +
+      '<li>Atidarykite <b>role.1040medkuopa.lt</b>.</li>' +
       '<li>Adreso juostoje paspauskite <b>„Bendrinti“</b> (kvadratas su rodykle aukštyn) arba meniu <b>⋯</b> → <b>„Bendrinti…“</b>.</li>' +
       '<li>Pasirinkite <b>„Įtraukti į pradžios ekraną“</b> (jei reikia – slinkite žemyn arba „Daugiau“), tada <b>„Įtraukti“</b>.</li></ol>' +
       '<p class="muted">Toliau programėlę atidarykite iš pradžios ekrano ženkliuko, ne iš naršyklės – tada ji veikia visame ekrane ir be interneto. Įdiegtą programėlę ištrinti galima kaip įprastą: palaikykite ženkliuką → „Pašalinti“.</p>' +
+      '<p class="muted"><b>Senasis adresas etc.1040medkuopa.lt</b> kol kas irgi veikia. Jei programėlę jau įdiegėte iš jo – naudokite ją toliau: duomenys (žymėjimai, kortelės, įsivertinimai) saugomi atskirai kiekvienam adresui ir į naują adresą nepersikelia.</p>' +
       '<h2>Po įdiegimo</h2><ul><li>Pirmą kartą atidarykite su internetu – turinys išsisaugos telefone.</li><li>Programėlė atsinaujina pati, kai atidaroma su internetu. Jei reikia – Nustatymai → „Atnaujinti turinį“.</li><li>Vaizdo įrašams reikia interneto. Iliustracijos išsisaugo kartu su programėle; Nustatymuose jas galima išsaugoti dar kartą („Išsaugoti iliustracijas naudojimui be interneto“).</li></ul>' +
-      '<h2>Pasidalinkite</h2><p class="muted">Nuskenuokite telefono kamera:</p><img class="qr" src="img/qr.svg" alt="QR kodas: etc.1040medkuopa.lt"><p style="text-align:center"><b>etc.1040medkuopa.lt</b></p>';
+      '<h2>Pasidalinkite</h2><p class="muted">Nuskenuokite telefono kamera:</p><img class="qr" src="img/qr.svg" alt="QR kodas: role.1040medkuopa.lt"><p style="text-align:center"><b>role.1040medkuopa.lt</b></p>';
     return h;
   },
 
